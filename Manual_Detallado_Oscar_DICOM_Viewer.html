@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Manual Detallado de Usuario — Oscar DICOM Viewer (Oscar A. Reyes F.)</title>
+  <style>
+    :root {
+      --navy: #0b1320;
+      --blue: #0369a1;
+      --cyan: #0284c7;
+      --pet: #e11d48;
+      --mtv: #059669;
+      --amber: #d97706;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --soft: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: #e2e8f0;
+      margin: 0;
+      padding: 26px 18px;
+      line-height: 1.56;
+      font-size: 13.5px;
+    }
+    .doc {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 36px 44px;
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.14);
+    }
+    .cover {
+      background: linear-gradient(135deg, #09111f 0%, #102a49 58%, #0f3a54 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 26px 30px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .cover h1 {
+      margin: 0 0 6px 0;
+      font-size: 25px;
+      letter-spacing: 0.2px;
+    }
+    .cover .subtitle {
+      color: #7dd3fc;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .cover .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .pill {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-size: 11px;
+      color: #e0f2fe;
+    }
+    .author-box {
+      background: rgba(7, 13, 24, 0.55);
+      border: 1px solid rgba(163, 230, 53, 0.5);
+      border-radius: 10px;
+      padding: 12px 16px;
+      text-align: right;
+      min-width: 195px;
+    }
+    .author-box .lbl { font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.6px; }
+    .author-box .name { font-size: 15px; font-weight: 700; color: #a3e635; margin: 2px 0; }
+    .author-box .meta { font-size: 11.5px; color: #cbd5e1; }
+
+    .toc {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 20px;
+      margin-bottom: 24px;
+    }
+    .toc-title {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 20px;
+      font-size: 12.5px;
+    }
+    .toc a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .toc a:hover {
+      color: var(--cyan);
+      text-decoration: underline;
+    }
+
+    h2 {
+      font-size: 17px;
+      color: var(--blue);
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 5px;
+      margin: 28px 0 12px 0;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 14px;
+      color: var(--navy);
+      margin: 14px 0 6px 0;
+      page-break-after: avoid;
+    }
+    p { margin: 6px 0 10px 0; }
+    ul, ol { margin: 6px 0 12px 0; padding-left: 22px; }
+    li { margin-bottom: 5px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 10px 0 14px 0;
+    }
+    .card {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 13px 16px;
+    }
+    .card.blue { border-left: 4px solid var(--cyan); }
+    .card.pet { border-left: 4px solid var(--pet); }
+    .card.mtv { border-left: 4px solid var(--mtv); }
+    .card.amber { border-left: 4px solid var(--amber); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12.5px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #fbfdff; }
+
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: Consolas, Menlo, monospace;
+      font-size: 12px;
+      color: #0f172a;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-family: Consolas, Menlo, monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      margin: 8px 0 12px 0;
+    }
+    .formula-box {
+      background: #f8fafc;
+      border: 1px solid #93c5fd;
+      border-left: 4px solid var(--blue);
+      border-radius: 8px;
+      padding: 11px 16px;
+      margin: 10px 0;
+      font-family: "Cambria Math", Georgia, "Times New Roman", serif;
+      font-size: 14.5px;
+    }
+    .formula-box .eq {
+      display: block;
+      margin: 4px 0;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .formula-box .cap {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .callout {
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-size: 12.8px;
+    }
+    .callout.tip {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-left: 4px solid var(--mtv);
+    }
+    .callout.warn {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--amber);
+    }
+    .footer {
+      margin-top: 30px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 11.5px; }
+      .doc { box-shadow: none; padding: 12px 16px; max-width: none; }
+      .cover, .card, .toc, .formula-box, .callout, th, pre {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .card, .formula-box, table { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="doc">
+    <div class="cover">
+      <div>
+        <h1>Manual Detallado de Usuario — Oscar DICOM Viewer</h1>
+        <div class="subtitle">Estación Diagnóstica Multimodal Clean-Room (100% Libre)</div>
+        <div class="pills">
+          <span class="pill">CT</span>
+          <span class="pill">PET/CT</span>
+          <span class="pill">SPECT/CT</span>
+          <span class="pill">Gammagramas</span>
+          <span class="pill">MPR &amp; 3D</span>
+          <span class="pill">EANM v2.0 (SUL / SUL<sub>glu</sub>)</span>
+          <span class="pill">MTV Total</span>
+          <span class="pill">PACS</span>
+        </div>
+      </div>
+      <div class="author-box">
+        <div class="lbl">Autor</div>
+        <div class="name">Oscar A. Reyes F.</div>
+        <div class="meta">Versión 1.0.0 · Español / English</div>
+        <div class="meta">Windows x64 &amp; macOS 26.6.2 (arm64)</div>
+      </div>
+    </div>
+
+    <div class="toc">
+      <div class="toc-title">Contenido del Manual</div>
+      <div class="toc-grid">
+        <a href="#s1">1. Introducción y Requisitos del Sistema</a>
+        <a href="#s7">7. Reconstrucción Multiplanar (MPR) y Render 3D</a>
+        <a href="#s2">2. Instalación Detallada (Windows y macOS)</a>
+        <a href="#s8">8. Herramientas de Medición 2D, ROI y Curva TIC</a>
+        <a href="#s3">3. Estructura de la Interfaz de Trabajo</a>
+        <a href="#s9">9. Fórmulas Cuantitativas PET/CT (EANM v2.0)</a>
+        <a href="#s4">4. Importación de Estudios y Cliente PACS</a>
+        <a href="#s10">10. Segmentación 3D (VOI 3D) y MTV Total</a>
+        <a href="#s5">5. Plantillas, Fusión Multimodal y Controles</a>
+        <a href="#s11">11. Etiquetas DICOM y Exportación</a>
+        <a href="#s6">6. Ventanas CT, LUTs, Filtros, Cine y DSA</a>
+        <a href="#s12">12. Preguntas Frecuentes y Soporte</a>
+      </div>
+    </div>
+
+    <h2 id="s1">1. Introducción y Requisitos del Sistema</h2>
+    <p>
+      <b>Oscar DICOM Viewer</b> es una estación diagnóstica de escritorio desarrollada en arquitectura <i>clean-room</i>, 100% libre y sin restricciones de licencia, orientada a la revisión clínica y cuantificación avanzada de tomografía computarizada (<b>CT</b>), imagen híbrida (<b>PET/CT</b> y <b>SPECT/CT</b>) y medicina nuclear planar (<b>Gammagramas</b>).
+    </p>
+    <ul>
+      <li><b>Precarga inteligente en RAM:</b> los cortes de las series activas se decodifican en memoria en segundo plano (del corte central hacia los extremos), permitiendo recorrer el estudio de manera instantánea y sin parpadeos.</li>
+      <li><b>Registro físico milimétrico:</b> alinea CT y PET/SPECT utilizando coordenadas DICOM reales (<code>ImagePositionPatient</code> y <code>PixelSpacing</code>) tanto en cuerpo completo como en adquisiciones dedicadas de cráneo/cerebro.</li>
+      <li><b>Compatibilidad multiplataforma:</b> almacena configuraciones PACS, estudios demo y archivos temporales en el directorio escribible del usuario (<code>userData</code>), evitando errores de permisos en Windows y macOS.</li>
+    </ul>
+    <div class="grid-2">
+      <div class="card blue">
+        <h3>Requisitos en Windows</h3>
+        <ul>
+          <li>Windows 10 u 11 de 64 bits (<code>x64</code>).</li>
+          <li>8 GB de RAM mínimo (16 GB recomendado para PET/CT cuerpo completo + 3D).</li>
+          <li>Sin dependencias externas requeridas.</li>
+        </ul>
+      </div>
+      <div class="card pet">
+        <h3>Requisitos en macOS</h3>
+        <ul>
+          <li>Mac con procesador <b>Apple Silicon (M1, M2, M3 o M4)</b>.</li>
+          <li>macOS 12 o superior (compatible con <b>macOS 26.6.2</b>).</li>
+          <li>8 GB de RAM mínimo (16 GB recomendado).</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 id="s2">2. Instalación Detallada (Windows y macOS)</h2>
+    <div class="grid-2">
+      <div class="card blue">
+        <h3>2.1 Windows 64-bit</h3>
+        <ol>
+          <li>Copia el archivo <code>Oscar_DICOM_Viewer_Setup_1.0.0_Windows_x64.exe</code> (87.5 MB) a la PC destino.</li>
+          <li>Haz doble clic para iniciar el asistente.</li>
+          <li>Si Windows SmartScreen muestra aviso de editor desconocido: clic en <b>"Más información" → "Ejecutar de todas formas"</b>.</li>
+          <li>Selecciona la carpeta de instalación y finaliza. Crea accesos directos en <b>Escritorio</b>, <b>Menú Inicio</b> y desinstalador estándar.</li>
+        </ol>
+      </div>
+      <div class="card pet">
+        <h3>2.2 macOS Apple Silicon (macOS 26.6.2)</h3>
+        <ol>
+          <li>Copia <code>Oscar_DICOM_Viewer_1.0.0_macOS_AppleSilicon.zip</code> (104.1 MB) a tu MacBook Air y haz doble clic para descomprimirlo.</li>
+          <li>Haz <b>clic derecho (o Control + clic) → Abrir</b> en <code>Instalar_Oscar_DICOM_Viewer_en_Mac.command</code>.</li>
+          <li>El instalador copia la app a <code>/Applications</code>, retira cuarentena (<code>xattr -cr</code>), aplica firma ad-hoc para Apple Silicon (<code>codesign</code>) y abre el visor.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="callout warn">
+      <b>Método alternativo en macOS (Terminal):</b> si macOS 26 bloquea abrir el script <code>.command</code> con doble clic, arrastra <code>Oscar DICOM Viewer.app</code> a la carpeta <b>Aplicaciones</b>, abre <b>Terminal</b> y ejecuta:
+      <pre>xattr -cr "/Applications/Oscar DICOM Viewer.app"
+codesign --force --deep --sign - "/Applications/Oscar DICOM Viewer.app"</pre>
+    </div>
+
+    <h2 id="s3">3. Estructura de la Interfaz de Trabajo</h2>
+    <ul>
+      <li><b>Barra Superior Compacta (7 menús con iconos):</b> <code>Archivo</code> · <code>Plantillas</code> · <code>Manipular</code> · <code>Medir / ROI-VOI</code> · <code>Ventana / Filtros</code> · <code>Rotar</code> · <code>Exportar</code>. A la derecha incluye indicador de herramienta activa, casilla <code>Sync</code>, botones <code>◀</code>/<code>▶</code> para ocultar paneles laterales y selector de idioma <code>ES/EN</code>.</li>
+      <li><b>Panel Izquierdo (colapsable):</b> navegador de <i>Estudios y Series</i> agrupado por paciente, controles de <i>Fusión PET/CT &amp; SPECT/CT</i> (opacidad, LUT PET/SPECT, LUT Base, Auto-Fusionar) y configuración de <i>MPR / Render 3D</i>.</li>
+      <li><b>Área Central:</b> abre en blanco con pantalla de importación rápida y, al cargar un estudio, despliega la plantilla activa con textos HUD, escala de color lateral, selector de serie en cada panel y barra inferior de cortes.</li>
+      <li><b>Panel Derecho (colapsable):</b> parámetros cuantitativos <b>EANM v2.0</b> (Peso, Talla, Sexo, Dosis, Residual, T½, Glucosa <code>SUL<sub>glu</sub></code> y umbral libre), tarjeta <b>⚡ MTV Total</b> y lista editable de mediciones ROI/VOI.</li>
+      <li><b>Barra de Estado Inferior:</b> progreso de carga en RAM a la izquierda y <b>sonda puntual en tiempo real</b> a la derecha (<code>X, Y | HU | SUVbw | SUL</code>).</li>
+    </ul>
+
+    <h2 id="s4">4. Importación de Estudios y Cliente PACS</h2>
+    <h3>4.1 Formas de abrir estudios</h3>
+    <ul>
+      <li><b>Abrir Carpeta DICOM:</b> escaneo recursivo rápido; agrupa estudios/series y ordena los cortes en sentido craneocaudal (Cabeza = #1, Pies = #N).</li>
+      <li><b>Abrir Archivos / DICOMDIR:</b> selecciona uno o varios archivos DICOM o un índice <code>DICOMDIR</code>.</li>
+      <li><b>Abrir Archivo ZIP / DMZ:</b> descompresión automática multiplataforma (<code>tar.exe</code> en Windows, <code>/usr/bin/ditto</code> en macOS).</li>
+      <li><b>Importar CD / DVD</b> y <b>Arrastrar y Soltar</b> directamente sobre el visor.</li>
+      <li><b>Comparar Estudios (<code>Archivo → Agregar Otro Estudio</code>):</b> agrega un estudio adicional sin cerrar el actual y cambia automáticamente a plantilla comparativa.</li>
+      <li><b>Demo SPECT/CT + Gammagrama:</b> genera un estudio clínico de prueba de medicina nuclear (99mTc + CT).</li>
+    </ul>
+
+    <h3>4.2 Cliente PACS (<code>Archivo → Buscar / Descargar de PACS</code>)</h3>
+    <table>
+      <thead><tr><th>Tipo de Nodo</th><th>Protocolo</th><th>Uso</th></tr></thead>
+      <tbody>
+        <tr><td><b>Archivo PACS Local</b></td><td>Índice local</td><td>Consulta rápida de repositorios DICOM locales en tu PC o Mac</td></tr>
+        <tr><td><b>Servidor DIMSE TCP</b></td><td>DICOM Upper Layer <code>C-ECHO</code> / <code>C-FIND</code></td><td>Conexión directa con servidores hospitalarios (Orthanc, DCM4CHEE, etc.) definiendo IP, Puerto y Called AE Title</td></tr>
+        <tr><td><b>Servidor DICOMweb</b></td><td>HTTP/HTTPS <code>QIDO-RS</code> / <code>WADO-RS</code></td><td>Consulta a servidores PACS modernos vía web</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="s5">5. Plantillas, Fusión Multimodal y Controles</h2>
+    <h3>5.1 Plantillas y Auto-Fusión Inteligente</h3>
+    <ul>
+      <li><b>PET/CT 4 Vistas (predeterminada al abrir PET/CT):</b> Arriba-Izquierda <b>MIP PET</b> (rotatorio con línea azul Z sincronizada) · Arriba-Derecha <b>PET Axial</b> · Abajo-Izquierda <b>CT Axial</b> · Abajo-Derecha <b>Fusión PET/CT Axial</b>.</li>
+      <li><b>MPR + 3D:</b> Axial, Coronal MPR, Sagital MPR y Renderizado 3D.</li>
+      <li><b>Comparativos:</b> <code>1x2</code>, <code>2x1</code>, <code>2x2</code>, <code>3x3</code> y <code>1x1</code>.</li>
+      <li><b>Selector de serie integrado por panel:</b> al seleccionar cualquier serie (p. ej. <i>CT Cerebro</i> o <i>PET Cerebro</i>), el visor busca automáticamente la serie complementaria por superposición física en Z y similitud anatómica, actualiza la fusión y reconstruye el MIP correspondiente.</li>
+    </ul>
+
+    <h3>5.2 Tabla de Controles del Mouse y Teclado</h3>
+    <table>
+      <thead><tr><th style="width:36%;">Control / Atajo</th><th>Función</th></tr></thead>
+      <tbody>
+        <tr><td><b>Clic Izquierdo + Arrastrar</b></td><td>Recorrer cortes (o dibujar si hay una herramienta de medición activa)</td></tr>
+        <tr><td><b>Clic Derecho + Arrastrar</b></td><td>Zoom fluido sincronizado (arriba acerca, abajo aleja)</td></tr>
+        <tr><td><b>Clic Botón Central (Scroll) + Arrastrar</b></td><td><b>En CT:</b> Ventana CT (WL/WW) · <b>En PET, MIP o Fusión PET/CT:</b> Intensidad / techo SUV del PET</td></tr>
+        <tr><td><b>Rueda del Scroll</b></td><td>Avanzar / retroceder cortes (en MIP PET rota el ángulo de proyección)</td></tr>
+        <tr><td><b>Clic / Arrastrar en MIP PET</b></td><td>Clic simple salta todos los paneles axiales a ese corte Z · Arrastrar rota el MIP 360°</td></tr>
+        <tr><td><b>Doble Clic en cualquier panel</b></td><td>Maximiza ese panel a <code>1x1</code> / Segundo doble clic (o <code>Esc</code>) regresa a la plantilla anterior</td></tr>
+        <tr><td><b><code>F2</code> – <code>F9</code></b></td><td>Ventanas CT: <code>F2</code> DICOM · <code>F3</code> Tej. Blandos · <code>F4</code> Abdomen · <code>F5</code> Angio · <code>F6</code> Hueso · <code>F7</code> Cerebro · <code>F8</code> Tórax · <code>F9</code> Pulmón</td></tr>
+        <tr><td><b><code>Espacio</code></b></td><td>Reproducir / Pausar <b>Modo Cine</b></td></tr>
+        <tr><td><b><code>Ctrl + C</code> / <code>Cmd + C</code></b></td><td>Copiar imagen del panel activo al portapapeles</td></tr>
+        <tr><td><b><code>F11</code> / <code>F12</code> / <code>Supr</code> / <code>Esc</code></b></td><td>Pantalla completa · Ocultar/mostrar HUD · Eliminar ROI/VOI seleccionado · Cerrar menús o salir de <code>1x1</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="s6">6. Ventanas CT, Paletas de Color (LUTs), Filtros, Cine y DSA</h2>
+    <div class="grid-2">
+      <div class="card blue">
+        <h3>Ventanas CT y Escala SUV</h3>
+        <ul>
+          <li><b>Pulmón (<code>F9</code>):</b> -600 / 1500 HU</li>
+          <li><b>Hueso (<code>F6</code>):</b> 300 / 1500 HU</li>
+          <li><b>Tejidos Blandos (<code>F3</code>):</b> 40 / 400 HU</li>
+          <li><b>Abdomen (<code>F4</code>):</b> 60 / 400 HU · <b>Tórax (<code>F8</code>):</b> 40 / 350 HU</li>
+          <li><b>Cerebro (<code>F7</code>):</b> 40 / 80 HU · <b>Angio (<code>F5</code>):</b> 300 / 600 HU</li>
+          <li><b>Ventana Personalizada:</b> define <code>WL/WW</code> exacto o techo fijo de <b>SUVbw</b> (ej. 0–10 g/ml para seguimiento de respuesta).</li>
+        </ul>
+      </div>
+      <div class="card pet">
+        <h3>LUTs, Filtros, Cine y DSA</h3>
+        <ul>
+          <li><b>10 LUTs médicas:</b> Hot Iron, PET Rainbow, Spectrum (SPECT), NIH Fire, SUV Thermal, Warm Metal, Gammagrama Verde, Cobalto Óseo, Escala de Grises e Invertido Clínico.</li>
+          <li><b>Filtros 3×3 en tiempo real:</b> Nitidez (<i>Sharpen</i>), Suavizado Gaussiano (<i>Smooth</i>) y Realce de Bordes (<i>Edge</i>), más Modo Negativo.</li>
+          <li><b>Modo Cine:</b> velocidad ajustable de <code>2</code> a <code>45 fps</code>.</li>
+          <li><b>Sustracción Digital (DSA):</b> selección de corte máscara + ajuste fino <b>Shift X / Y</b> (<code>±20 px</code>).</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 id="s7">7. Reconstrucción Multiplanar (MPR) y Renderizado 3D</h2>
+    <ul>
+      <li><b>Planos MPR:</b> reconstrucción Coronal y Sagital con corrección isotrópica de espesor de corte para conservar proporciones anatómicas reales.</li>
+      <li><b>Modos Slab:</b> <code>Average</code> (MPR estándar), <code>MIP</code> (Máxima Intensidad) y <code>MinIP</code> (Mínima Intensidad), con grosor configurable de <code>1</code> a <code>50 mm</code>.</li>
+      <li><b>Cursor 3D Sincronizado:</b> proyecta un punto de referencia anatómico sincronizado simultáneamente en todos los paneles.</li>
+      <li><b>Renderizado 3D:</b> soporta <b>Volumen Sombreado</b> y <b>3D MIP Rotatorio</b>, incluyendo renderizado fusionado CT + PET/SPECT con rotación libre (arrastrar clic izquierdo).</li>
+    </ul>
+
+    <h2 id="s8">8. Herramientas de Medición 2D, ROI y Curva TIC</h2>
+    <p>Cada medición 2D se mantiene anclada exactamente al corte donde se colocó y aparece listada en el panel derecho:</p>
+    <ul>
+      <li><b>Geométricas:</b> Longitud de segmento (<code>mm</code> y <code>cm</code>), Polígono abierto (longitud curva), Ángulo normal (3 pts), Ángulo de Cobb (4 pts), Desviación perpendicular (3 pts), Flecha con etiqueta y Lápiz libre.</li>
+      <li><b>ROI 2D (Elipse, Rectángulo y Polígono Cerrado):</b> calcula <b>HU</b> (Media, Mínimo, Máximo, DE), <b>Área (cm²)</b>, volumen elipsoidal aproximado y métricas PET (<b>SUVmax/peak/mean, SULmax/peak/mean, SUL<sub>glu</sub>, MTV y TLG</b>).</li>
+      <li><b>Curva Intensidad-Tiempo / Perfil Z (TIC):</b> grafica el perfil de <code>SUVmax/SUVmean</code> (o <code>HU</code>) a lo largo de todos los cortes de la serie en la posición del ROI/VOI activo.</li>
+    </ul>
+
+    <h2 id="s9">9. Fórmulas Cuantitativas PET/CT (Guía EANM v2.0)</h2>
+    <p>Implementadas conforme a las <i>EANM procedure guidelines for tumour imaging: version 2.0</i> (Boellaard et al., <i>Eur J Nucl Med Mol Imaging</i> 2015; 42:328–354, pág. 343):</p>
+
+    <div class="formula-box">
+      <span class="eq">Act<sub>neta</sub> = (Dosis<sub>inyectada</sub> − Residual<sub>jeringa/líneas</sub>) × 2<sup>−Δt / T<sub>1/2</sub></sup></span>
+      <span class="eq">SUV<sub>bw</sub> = [ Act<sub>VOI</sub> (Bq/mL) × Peso (kg) × 1000 ] / Act<sub>neta</sub> (Bq)</span>
+      <div class="cap">Δt se calcula automáticamente desde RadiopharmaceuticalStartTime hasta SeriesTime/AcquisitionTime del encabezado DICOM.</div>
+    </div>
+
+    <div class="formula-box">
+      <span class="eq">BMI = Peso (kg) / Talla (m)²</span>
+      <span class="eq">LBM<sup>M</sup> = (9270 × Peso) / (6680 + 216 × BMI) &nbsp;&nbsp;|&nbsp;&nbsp; LBM<sup>F</sup> = (9270 × Peso) / (8780 + 244 × BMI)</span>
+      <div class="cap">Masa magra (LBM) según Janmahasatian et al. (2005), recomendada por EANM v2.0 por ser precisa en todos los rangos de peso corporal.</div>
+    </div>
+
+    <div class="formula-box">
+      <span class="eq">SUL = Act<sub>VOI</sub> (kBq/mL) / [ Act<sub>neta</sub> (MBq) / LBM (kg) ]</span>
+      <span class="eq">SUL<sub>glu</sub> = [ Act<sub>VOI</sub> (kBq/mL) × Gluc<sub>plasma</sub> (mmol/L) ] / [ (Act<sub>neta</sub> (MBq) / LBM (kg)) × 5.0 (mmol/L) ]</span>
+      <div class="cap">Acepta glucosa en <b>mmol/L</b> o <b>mg/dL</b> (conversión automática: mmol/L = mg/dL ÷ 18.018). Normalizada a 5.0 mmol/L.</div>
+    </div>
+
+    <ul>
+      <li><b>SUV<sub>peak</sub> y SUL<sub>peak</sub>:</b> promedio en una esfera 3D de <b>1.0 mL</b> (diámetro 1.2 cm, radio 6.2035 mm) centrada en el vóxel de máxima captación.</li>
+      <li><b>MTV (cm³):</b> volumen físico total de los vóxeles segmentados en 3D. <b>TLG (g):</b> <code>MTV × SUV<sub>mean</sub></code>.</li>
+    </ul>
+
+    <h2 id="s10">10. Segmentación 3D (VOI 3D) y Flujo de MTV Total</h2>
+    <div class="grid-2">
+      <div class="card pet">
+        <h3>10.1 Segmentación Individual (VOI 3D)</h3>
+        <ol>
+          <li>Elige tu umbral libre en el panel derecho: <b>% de SUVmax</b> (cualquier valor de <code>5%</code> a <code>95%</code>) o <b>SUV Absoluto</b> (<code>0.5–25.0 g/ml</code>).</li>
+          <li>Selecciona <b>VOI 3D</b> y dibuja sobre la lesión.</li>
+          <li>El algoritmo de crecimiento de regiones 3D conectado segmenta la lesión en <b>todos los cortes Z</b> correspondientes y sincroniza el contorno en Fusión, CT Axial y PET Axial.</li>
+          <li><b>Vista limpia:</b> al soltar, el VOI exterior que dibujaste desaparece automáticamente y queda solo la segmentación + cuadro de datos movible.</li>
+          <li><b>Editar al hacer clic:</b> haz clic sobre la lesión segmentada (o su tarjeta derecha) para re-mostrar el VOI amarillo editable con sus 8 tiradores blancos (mover, redimensionar, cambiar forma o borrar con <code>Supr</code>). Haz clic fuera para ocultar nuevamente el contorno exterior.</li>
+        </ol>
+      </div>
+      <div class="card mtv">
+        <h3>10.2 MTV Total (Volumen Tumoral Total)</h3>
+        <ol>
+          <li>Ajusta el piso de búsqueda (<b>Detectar SUV ≥</b>, por defecto <code>3.0</code>) y presiona <b>⚡ Calcular MTV Total</b>.</li>
+          <li>Escanea el volumen PET completo en 3D y muestra <b>MTV Total (cm³)</b>, <b>TLG Total (g)</b>, <b>Lesiones Activas</b>, <b>SUVmax Global</b> y <b>SULmax / SUL<sub>glu</sub></b>.</li>
+          <li><b>Quitar sitios fisiológicos:</b> presiona <b>🧹 Quitar Fisiológicos</b> para eliminar en un clic cerebro, vejiga, riñones y miocardio; además, cada tarjeta individual permite desmarcar <b>Incluir en MTV Total</b> o eliminar (<code>✕</code>) cualquier captación fisiológica.</li>
+          <li><b>Agregar más lesiones:</b> presiona <b>➕ Agregar VOI</b> y segmenta cualquier lesión adicional para sumarla al total.</li>
+          <li>Cambiar el porcentaje del umbral re-segmenta y recalcula todas las lesiones y el MTV Total al instante.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h2 id="s11">11. Etiquetas DICOM y Exportación</h2>
+    <ul>
+      <li><b>Inspector de Etiquetas DICOM (<code>Archivo → Ver Etiquetas DICOM</code>):</b> muestra todos los tags del corte activo con buscador instantáneo por código, nombre o valor.</li>
+      <li><b>Portapapeles (<code>Ctrl+C</code> / <code>Cmd+C</code>):</b> copia instantánea de la imagen activa para pegar en reportes.</li>
+      <li><b>Imágenes y Video:</b> exportación a <code>PNG</code>, <code>JPEG</code>, <code>BMP</code> y <b>Película Cine (<code>WebM</code>)</b>.</li>
+      <li><b>Modelo 3D (<code>.STL</code>):</b> genera malla de superficie 3D lista para impresión o análisis externo.</li>
+      <li><b>Hoja de Cálculo (<code>.CSV</code>):</b> exporta todas las mediciones (HU, SUV, SUL, <b>SUL<sub>glu</sub></b>, MTV, TLG, umbral y estado de inclusión) más la fila resumen <code>TOTAL_MTV</code> para Excel.</li>
+    </ul>
+
+    <h2 id="s12">12. Preguntas Frecuentes y Solución de Problemas</h2>
+    <table>
+      <thead><tr><th style="width:34%;">Situación</th><th>Solución</th></tr></thead>
+      <tbody>
+        <tr><td><b>Windows SmartScreen bloquea el instalador</b></td><td>Haz clic en <i>Más información → Ejecutar de todas formas</i> (software propio sin firma comercial).</td></tr>
+        <tr><td><b>macOS 26.6.2 dice que la app está dañada</b></td><td>Ejecuta <code>Instalar_Oscar_DICOM_Viewer_en_Mac.command</code> (clic derecho → Abrir) o los comandos <code>xattr</code> y <code>codesign</code> de la Sección 2.2.</td></tr>
+        <tr><td><b><code>SUL<sub>glu</sub></code> muestra el mismo valor que <code>SUL</code></b></td><td>Por estándar EANM v2.0 la glucosa se normaliza a <code>5.0 mmol/L</code> (90 mg/dL); cambia el campo <b>Glucosa</b> al valor real del paciente para ver el factor de corrección aplicado.</td></tr>
+        <tr><td><b>Falta peso, talla o dosis en el DICOM</b></td><td>Edita los valores en el panel derecho; todos los cálculos SUV/SUL/SUL<sub>glu</sub> y MTV Total se actualizan en tiempo real.</td></tr>
+        <tr><td><b>Deseo maximizar el espacio de imagen</b></td><td>Colapsa los paneles con <code>◀</code>/<code>▶</code>, haz doble clic en un panel (<code>1x1</code>) o presiona <code>F11</code> (pantalla completa) y <code>F12</code> (ocultar HUD).</td></tr>
+      </tbody>
+    </table>
+
+    <div class="footer">
+      <span>Oscar DICOM Viewer v1.0.0 — Estación Diagnóstica Clean-Room 100% Libre</span>
+      <span>Autor: <b>Oscar A. Reyes F.</b></span>
+    </div>
+  </div>
+</body>
+</html>
